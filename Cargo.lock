@@ -2278,8 +2278,7 @@ dependencies = [
 [[package]]
 name = "nsh-base"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b61119945b6d8fe57119bdef6beb5f8496791e3465fd2c65254898b6238c23dc"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "chrono",
  "html5ever",
@@ -2297,9 +2296,10 @@ dependencies = [
  "rustc-hash 2.1.3",
  "serde",
  "serde_json",
+ "skrifa",
  "syntect",
- "ttf-parser",
  "two-face",
+ "unicode-linebreak",
  "unicode-segmentation",
  "unicode-width",
  "vte",
@@ -2309,11 +2309,9 @@ dependencies = [
 [[package]]
 name = "nsh-core"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c93bd7a0ef317f294937b3a758383ad25bd48f58b8e07058b57bc3b9aa35757"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "cap-std",
- "chrono",
  "crc32fast",
  "flate2",
  "futures-util",
@@ -2336,11 +2334,11 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "simplecss",
+ "skrifa",
  "slab",
  "taffy",
  "tokio",
  "tokio-tungstenite",
- "ttf-parser",
  "unicode-linebreak",
  "unicode-properties",
  "ureq",
@@ -2352,8 +2350,7 @@ dependencies = [
 [[package]]
 name = "nsh-engine"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "70103d046b643549dbdaa81da88aeb9ea59c631f1cc94c07e533eb33261944db"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "block2",
  "crossbeam-channel",
@@ -2361,6 +2358,7 @@ dependencies = [
  "libc",
  "log",
  "nsh-core",
+ "nsh-gpu",
  "nsh-js",
  "nsh-package",
  "nsh-updater",
@@ -2380,16 +2378,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "nsh-gpu"
+version = "0.7.2"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
+dependencies = [
+ "nsh-core",
+ "serde_json",
+ "wgpu",
+]
+
+[[package]]
 name = "nsh-i18n"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7a8959043bedc9eaae7420e68251ece0ce133c345724da4e9515890607e781ae"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 
 [[package]]
 name = "nsh-js"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afead21b0650c10ad6975af10b60458e362dc361e97230c34628878094c75db2"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "futures-util",
  "getrandom 0.4.3",
@@ -2414,14 +2420,13 @@ dependencies = [
 [[package]]
 name = "nsh-macros"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e1559228144cc1c201563601257df0b10ef4d0f233069bef09e3c84eb4191f3"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "imagesize",
  "proc-macro2",
  "quote",
+ "skrifa",
  "syn 2.0.119",
- "ttf-parser",
  "wuff",
 ]
 
@@ -2447,8 +2452,7 @@ dependencies = [
 [[package]]
 name = "nsh-package"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38d4c752617da0c36ecf23dffb1d6f57cd05ac3745fc07125f7d7b297c2f9f61"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek 2.2.0",
@@ -2462,8 +2466,7 @@ dependencies = [
 [[package]]
 name = "nsh-platform-android"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "63bc073f6a67e28a3c22f030ce83001dfea3e331d99cc3a0239d606a211ee7e0"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "jni 0.21.1",
  "jni 0.22.4",
@@ -2476,15 +2479,14 @@ dependencies = [
  "rustc-hash 2.1.3",
  "rustls-platform-verifier",
  "serde_json",
+ "skrifa",
  "tokio",
- "ttf-parser",
 ]
 
 [[package]]
 name = "nsh-platform-apple"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81ebb253f024dc99d749fc2d7b9283d771b8e65613e5f6ed5585ed4fd91fba67"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "block2",
  "cc",
@@ -2501,6 +2503,7 @@ dependencies = [
  "objc2-foundation",
  "objc2-image-io",
  "objc2-ui-kit",
+ "rustc-hash 2.1.3",
  "serde_json",
  "unicode-bidi",
 ]
@@ -2508,8 +2511,7 @@ dependencies = [
 [[package]]
 name = "nsh-platform-ios"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1ecf73844163ca63fc2df36a5949b686724070a48368468ca8c27cb202457a46"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "block2",
  "dispatch2",
@@ -2537,8 +2539,7 @@ dependencies = [
 [[package]]
 name = "nsh-testing"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e08e2aabc641be7f9128a0631f032084c0517ae08a857f741a3f5732ba8ee80"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "crossbeam-channel",
  "log",
@@ -2551,8 +2552,7 @@ dependencies = [
 [[package]]
 name = "nsh-updater"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af4bb3dd4ac7e96671c363bcfe668a37c3ed38a315eadcea018f33586cc8e350"
+source = "git+https://github.com/longbridge/nsh?rev=8e874a1b8ab1fc851683126927d61b71ea3eec54#8e874a1b8ab1fc851683126927d61b71ea3eec54"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek 2.2.0",
@@ -4601,12 +4601,6 @@ dependencies = [
  "serde",
  "stable_deref_trait",
 ]
-
-[[package]]
-name = "ttf-parser"
-version = "0.25.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2df906b07856748fa3f6e0ad0cbaa047052d4a7dd609e231c4f72cee8c36f31"
 
 [[package]]
 name = "tungstenite"

@@ -11,13 +11,13 @@ keywords = ["nshm", "nsh", "oauth2", "oauth"]
 categories = ["authentication", "gui"]
 
 [dependencies]
-nsh-core = "0.7.3"
+nsh-core = "0.7.2"
 log = "0.4"
 tokio = { version = "1", default-features = false, features = ["sync", "macros"] }
 url = "2"
 
 [target.'cfg(target_os = "ios")'.dependencies]
-nsh-platform-ios = "0.7.3"
+nsh-platform-ios = "0.7.2"
 block2 = "0.6.2"
 objc2 = "0.6.5"
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSError", "NSObject", "NSString", "NSURL"] }
@@ -25,9 +25,19 @@ objc2-ui-kit = { version = "0.3.2", default-features = false, features = ["std",
 objc2-authentication-services = { version = "0.3.2", default-features = false, features = ["std", "block2", "ASWebAuthenticationSession"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
-nsh-platform-android = "0.7.3"
+nsh-platform-android = "0.7.2"
 
 [dev-dependencies]
 # Runs a Rust app headless: the desktop flow (browser, callback link).
-nsh-engine = { version = "0.7.3", default-features = false }
-nsh-testing = { version = "0.7.3", default-features = false }
+nsh-engine = { version = "0.7.2", default-features = false }
+nsh-testing = { version = "0.7.2", default-features = false }
+
+# Until the next NSH release: builds this crate against the NSH commit that has
+# `next_url_scheme_open_for`. Cargo ignores this section when nsh-oauth2 is a
+# dependency; remove it once the release is out.
+[patch.crates-io]
+nsh-core = { git = "https://github.com/longbridge/nsh", rev = "8e874a1b8ab1fc851683126927d61b71ea3eec54" }
+nsh-platform-ios = { git = "https://github.com/longbridge/nsh", rev = "8e874a1b8ab1fc851683126927d61b71ea3eec54" }
+nsh-platform-android = { git = "https://github.com/longbridge/nsh", rev = "8e874a1b8ab1fc851683126927d61b71ea3eec54" }
+nsh-engine = { git = "https://github.com/longbridge/nsh", rev = "8e874a1b8ab1fc851683126927d61b71ea3eec54" }
+nsh-testing = { git = "https://github.com/longbridge/nsh", rev = "8e874a1b8ab1fc851683126927d61b71ea3eec54" }
