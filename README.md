@@ -1,5 +1,7 @@
 # nsh-oauth2
 
+[![crates.io](https://img.shields.io/crates/v/nsh-oauth2.svg)](https://crates.io/crates/nsh-oauth2)
+
 Let users sign in to your [Native Shell (NSH)](https://github.com/longbridge/nsh) app with an OAuth 2 provider: GitHub, Google, your own identity server, anything with an authorization page.
 
 You give it the provider's authorization URL. It shows the sign-in page the way each platform expects, waits for the provider to redirect back to your app (`myapp://signed-in?code=...`), and hands you that callback URL. You then exchange the code for tokens with `fetch` or your own HTTP client.
