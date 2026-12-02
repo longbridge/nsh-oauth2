@@ -21,6 +21,8 @@ It works from TSX and from Rust. It is an [nshm](https://longbridge.github.io/ns
 nsh add nsh-oauth2
 ```
 
+nsh-oauth2 0.2 needs NSH 0.8 or later. On NSH 0.7, use nsh-oauth2 0.1.
+
 Then set up your app in `nsh.json`:
 
 1. **Claim the callback scheme**, so Android and the desktops send the redirect back to your app. iOS does not need this, but claiming it everywhere is simplest.
@@ -137,7 +139,7 @@ nsh_oauth2::close_auth_session();
 
 ## Moving from NSH core
 
-NSH up to 0.7 had this built in as `open_auth_session` and `close_auth_session` in `nsh_core`. They are deprecated there and will be removed. To move:
+NSH up to 0.7 had this built in as `open_auth_session` and `close_auth_session` in `nsh_core`. NSH 0.8 removed them. To move:
 
 1. Run `nsh add nsh-oauth2`.
 2. Replace `nsh_core::auth_session::{AuthSessionRequest, AuthSessionOutcome, AuthSessionError}` with the same names from `nsh_oauth2`.
